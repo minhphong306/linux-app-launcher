@@ -1,0 +1,26 @@
+[package]
+name = "linux-app-launcher"
+version = "0.4.0"
+edition = "2021"
+authors = ["Phong Do <dominhphong306@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/minhphong306/linux-app-launcher"
+readme = "README.md"
+keywords = ["appimage", "linux", "desktop", "launcher", "egui"]
+categories = ["command-line-utilities", "gui"]
+description = "Linux App Launcher — pick an AppImage and create a desktop launcher (.desktop) for it"
+
+[dependencies]
+eframe = "0.29"
+egui_extras = { version = "0.29", features = ["file", "image", "svg"] }
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+rfd = "0.15"
+ab_glyph = "0.2"
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+
+[dev-dependencies]
+resvg = "0.37"
